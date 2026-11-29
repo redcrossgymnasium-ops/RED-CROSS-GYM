@@ -624,7 +624,7 @@ html body.mbr .dpass img.dp-ph:not(#z){background:#2c2c2e!important;border-radiu
 /* leftover rainbow */
 html body.mbr .w a[style*="#f59e0b"]:not(#z){background:var(--e-card2)!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important}
 html body.mbr .w div[style*="#7c3aed"]:not(#z){background:var(--e-card)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:26px!important;color:var(--e-tx)}
-html body.mbr .fxt:not(#z){background:var(--e-card2)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:18px!important}
+html body.mbr button.fxt:not(#z){background:var(--e-card2)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:18px!important}
 html body.mbr .mwm:not(#z)::before{opacity:.045!important;filter:grayscale(1) brightness(2)}
 html body.mbr .dpass img.dp-ph[src^="data:image/svg"]:not(#z){filter:brightness(.42) saturate(.6)}
 html body.mbr.light header img:not(#z):not(#z){background:#141416!important;border-radius:10px!important;padding:5px 10px!important}
@@ -981,8 +981,8 @@ function fxCss(){if(document.getElementById("fxcss"))return;const s=document.cre
 .fxw h4{margin:0;font-size:17px;color:#fff}.fxw p{margin:4px 0 10px;font-size:13px;color:#f1c9ce}
 .fxr{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;background:#ffc83d;color:#3a2600;font-size:11px;font-weight:800;vertical-align:middle}
 .fxs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
-.fxt{position:relative;flex:0 0 92px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:10px 6px 8px;text-align:center;display:grid;gap:1px;min-height:0;cursor:pointer}
-.fxt .fxe{font-size:26px;line-height:1.1}.fxt b{font-size:20px}.fxt small{font-size:9.5px;letter-spacing:.04em;color:#f1c9ce;line-height:1.15}
+button.fxt{position:relative;flex:0 0 92px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:10px 6px 8px;text-align:center;display:grid;gap:1px;min-height:0;cursor:pointer}
+button.fxt .fxe{font-size:26px;line-height:1.1}button.fxt b{font-size:20px}button.fxt small{font-size:9.5px;letter-spacing:.04em;color:#f1c9ce;line-height:1.15}
 .fxn{position:absolute;top:-6px;right:-4px;background:#ffc83d;color:#3a2600;font-style:normal;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;animation:fxp 1.2s infinite}
 @keyframes fxp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .fxgo{width:100%;min-height:48px;font-size:16px;background:linear-gradient(90deg,#d9202e,#ff5a3c);color:#fff;border:0;border-radius:14px;font-weight:800;box-shadow:0 6px 20px rgba(217,32,46,.45)}
