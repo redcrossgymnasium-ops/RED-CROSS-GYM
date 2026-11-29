@@ -564,6 +564,93 @@ html body .bg-menu button:not(#z){display:block!important;width:100%!important;t
 html body .bg-menu button.top:not(#z){font-weight:800!important}html body .bg-menu button.sub:not(#z){padding-left:38px!important;font-size:14px!important;opacity:.9}html body .bg-menu button.cur:not(#z){background:rgba(217,32,46,.12)!important;color:#d9202e!important}
 html body .bg-menu button:not(#z):active{background:rgba(217,32,46,.14)!important}
 body.portal:not(.light) .bg-menu{background:#1c1f27;color:#f3f4f7;border-color:rgba(255,255,255,.16)}
+</style><style id="elite">/* ===== Elite member skin: graphite, one red accent, hairlines, large tabular numbers ===== */
+html body.mbr{--e-bg:#000;--e-card:#1c1c1e;--e-card2:#2c2c2e;--e-line:rgba(255,255,255,.09);--e-tx:#f5f5f7;--e-mut:#98989f;--e-red:#ff453a;--e-sh:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+html body.mbr.light{--e-bg:#f2f2f7;--e-card:#fff;--e-card2:#f2f2f7;--e-line:rgba(0,0,0,.07);--e-tx:#111113;--e-mut:#6e6e73;--e-red:#d9202e;--e-sh:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(0,0,0,.06)}
+html body.mbr:not(#z){background:var(--e-bg)!important;color:var(--e-tx)}
+html body.mbr:not(#z)::before,html body.mbr:not(#z)::after{display:none!important}
+html body.mbr header:not(#z):not(#z){background:color-mix(in srgb,var(--e-bg) 78%,transparent)!important;-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--e-line)!important;box-shadow:none!important}
+html body.mbr header .r:not(#z){background:var(--e-card2)!important;color:var(--e-mut)!important;border:1px solid var(--e-line)!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+html body.mbr header button.g:not(#z){background:var(--e-card2)!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important;box-shadow:none!important}
+/* cards */
+html body.mbr .w .box:not(#z),html body.mbr .fh-c:not(#z),html body.mbr .w>div[style*="gradient(160deg"]:not(#z){background:var(--e-card)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:26px!important;box-shadow:var(--e-sh)!important;backdrop-filter:none!important;color:var(--e-tx)}
+html body.mbr .w .box h3:not(#z),html body.mbr .fh-c h3:not(#z){font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--e-tx)}
+html body.mbr .msg:not(#z),html body.mbr .w small:not(#z){color:var(--e-mut)}
+/* pass: Apple-Wallet style */
+html body.mbr .id.dpass.mwm:not(#z):not(#z){border:2px solid var(--pc,#30d158)!important;border-radius:30px!important;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 40px color-mix(in srgb,var(--pc,#30d158) 22%,transparent)!important}
+html body.mbr .dpass .top:not(#z){background:linear-gradient(135deg,#1a1a1c,#0c0c0d)!important;color:#d1d1d6!important;letter-spacing:.22em;font-weight:600;font-size:10.5px;padding:10px 18px}
+html body.mbr .dpass .dp-clk *:not(#z){letter-spacing:-.045em}
+html body.mbr .dpass .dp-clk>*:first-child:not(#z){color:#111!important;font-weight:300!important;text-shadow:none!important}
+/* hero */
+html body.mbr .dy-hero:not(#z):not(#z){background:radial-gradient(130% 150% at 100% 0%,rgba(225,29,46,.5),transparent 55%),linear-gradient(160deg,#232326,#0b0b0c)!important;border:1px solid var(--e-line)!important;border-radius:28px!important;box-shadow:var(--e-sh)!important;color:#fff}
+html body.mbr .dy-hero h2:not(#z){font-size:26px;font-weight:700;letter-spacing:-.03em}
+/* fit hub tile */
+html body.mbr .w>div[style*="#2b1055"]:not(#z){background:radial-gradient(120% 160% at 0% 0%,rgba(225,29,46,.35),transparent 55%),linear-gradient(160deg,#1f1f22,#0b0b0c)!important;border:1px solid var(--e-line)!important;border-radius:28px!important;box-shadow:0 14px 36px rgba(0,0,0,.35)!important}
+html body.mbr .w>div[style*="#2b1055"] button:not(#z){background:#fff!important;color:#111!important;border-radius:99px!important;font-weight:700;box-shadow:none!important}
+/* flex wall + PT */
+html body.mbr .fxw:not(#z):not(#z){background:var(--e-card)!important;background-image:none!important;border:1px solid rgba(225,29,46,.4)!important;border-radius:26px!important;box-shadow:var(--e-sh)!important}
+html body.mbr .w>div[style*="124,58,237"]:not(#z) *{border-color:var(--e-line)!important}
+html body.mbr .w>div>div[style*="124,58,237"]:not(#z){background:var(--e-card)!important;border:1px solid var(--e-line)!important;border-radius:26px!important}
+/* buttons: one primary (red), the rest quiet */
+html body.mbr .w button[style*="background:#17a2b8"]:not(#z),html body.mbr .w button[style*="background:#2563eb"]:not(#z),html body.mbr .w button[style*="background:#12a150"]:not(#z),html body.mbr .w a[style*="#f09433"]:not(#z){background:var(--e-card2)!important;background-image:none!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important;box-shadow:none!important;border-radius:16px!important;font-weight:600}
+html body.mbr .w button:not(.g):not(.fxgo):not([style*="background:"]):not(#z){background:linear-gradient(180deg,#ff3b47,#d9202e)!important;color:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(217,32,46,.28)!important;font-weight:700}
+html body.mbr .w button.g:not(#z){background:var(--e-card2)!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important;box-shadow:none!important}
+html body.mbr .fxgo:not(#z){background:linear-gradient(180deg,#ff3b47,#d9202e)!important;border-radius:16px!important}
+/* inputs */
+html body.mbr .w input:not(#z),html body.mbr .w select:not(#z){background:var(--e-card2)!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important;border-radius:14px!important}
+/* tables */
+html body.mbr .w table:not(#z){border-collapse:collapse}
+html body.mbr .w th:not(#z){font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--e-mut)!important;background:transparent!important;font-weight:600;border-bottom:1px solid var(--e-line)!important}
+html body.mbr .w td:not(#z){border-bottom:1px solid var(--e-line)!important}
+/* floating bar + help dot */
+html body.mbr :is(.navbar,#nv,.nv-pill,.nvb):not(#z){background:color-mix(in srgb,var(--e-card) 82%,transparent)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--e-line)!important}
+/* fit hub */
+html body.mbr .fh-top:not(#z){background:color-mix(in srgb,var(--e-bg) 78%,transparent)!important;-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--e-line)!important}
+html body.mbr .fh-xp:not(#z){height:6px;border-radius:99px;background:var(--e-card2)!important}
+html body.mbr .fh-xp i:not(#z){background:linear-gradient(90deg,#ff453a,#ff9f0a)!important;border-radius:99px}
+html body.mbr .bg-menu:not(#z){background:var(--e-card)!important;border:1px solid var(--e-line)!important;border-radius:22px!important}
+/* pass: black card in both themes */
+html body.mbr .id.dpass.mwm:not(#z):not(#z){background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.07),transparent 50%),linear-gradient(165deg,#202023,#09090a)!important;color:#f5f5f7!important}
+html body.mbr .dpass .dp-clk>*:first-child:not(#z){color:#fff!important}
+html body.mbr .dpass .dp-clk>*:nth-child(2):not(#z){color:#98989f!important}
+html body.mbr .dpass h2:not(#z),html body.mbr .dpass .dp-bio:not(#z),html body.mbr .dpass .dp-dt b:not(#z),html body.mbr .dpass .dp-row span:not(.pill):not(#z){color:#f5f5f7!important}
+html body.mbr .dpass .dp-row span.pill:not(#z){color:#fff!important}
+html body.mbr .dpass .dp-dt>div:not(#z){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:16px!important}
+html body.mbr .dpass small:not(#z){color:#98989f!important}
+html body.mbr .dpass .dp-act>div:not(#z){background:rgba(255,255,255,.05)!important;border:1px dashed rgba(255,255,255,.2)!important;border-radius:18px!important;color:#f5f5f7!important}
+html body.mbr .dpass .dp-act>div div:not(#z),html body.mbr .dpass .dp-act p:not(#z){color:#98989f!important}
+html body.mbr .dpass .dp-act b:not(#z),html body.mbr .dpass .dp-act strong:not(#z){color:#f5f5f7!important}
+html body.mbr .dpass img.dp-ph:not(#z){background:#2c2c2e!important;border-radius:22px!important}
+/* leftover rainbow */
+html body.mbr .w a[style*="#f59e0b"]:not(#z){background:var(--e-card2)!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important}
+html body.mbr .w div[style*="#7c3aed"]:not(#z){background:var(--e-card)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:26px!important;color:var(--e-tx)}
+html body.mbr .fxt:not(#z){background:var(--e-card2)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:18px!important}
+html body.mbr .mwm:not(#z)::before{opacity:.045!important;filter:grayscale(1) brightness(2)}
+html body.mbr .dpass img.dp-ph[src^="data:image/svg"]:not(#z){filter:brightness(.42) saturate(.6)}
+html body.mbr.light header img:not(#z):not(#z){background:#141416!important;border-radius:10px!important;padding:5px 10px!important}
+html body.mbr:not(#z):not(#z){background-image:none!important}
+html:has(body.mbr){background:var(--e-bg,#000)}
+html body.mbr .fxw .fxs .fxt:not(#z):not(#z){background:var(--e-card2)!important;background-image:none!important;border:1px solid var(--e-line)!important;border-radius:18px!important;color:var(--e-tx)!important}
+html body.mbr .fxw .fxt *:not(#z):not(#z){color:var(--e-tx)!important}
+html body.mbr .fxw :is(h4,p):not(#z):not(#z){color:var(--e-tx)!important}
+html body.mbr .fxw p:not(#z):not(#z){color:var(--e-mut)!important}
+html body.mbr .id.dpass.mwm:not(#z):not(#z){overflow:hidden!important;isolation:isolate}
+html body.mbr header button.g:not(#z):not(#z):not(#z){background:var(--e-card2)!important;color:var(--e-tx)!important;border:1px solid var(--e-line)!important}
+html body.mbr #fit:not(#z){--e-bg:#000;--e-card:#1c1c1e;--e-card2:#2c2c2e;--e-line:rgba(255,255,255,.09);--e-tx:#f5f5f7;--e-mut:#98989f;--e-sh:none;background:#000!important;color:#f5f5f7}
+html body.mbr #fit :is(.fh-c,.fh-b):not(#z):not(#z){color:#f5f5f7}
+html body.mbr #fit .fh-c:not(#z):not(#z){background:#1c1c1e!important;border-color:rgba(255,255,255,.09)!important;box-shadow:none!important}
+html body.mbr #fit :is(b,h3,h4,strong):not(#z):not(#z){color:#f5f5f7}
+html body.mbr #fit :is(.msg,small):not(#z):not(#z){color:#98989f}
+html body.mbr #fit .fh-top .r1{flex-wrap:nowrap;gap:8px}
+html body.mbr #fit .fh-top .r1>*{white-space:nowrap;flex:0 0 auto}
+html body.mbr #fit .fh-top .r1>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:16px!important}
+html body.mbr #fit .fh-top .r1>button.g{padding:6px 12px!important}
+html body.mbr.light #bg3d:not(#z){display:none!important}
+html body.mbr:not(.light) #bg3d:not(#z){opacity:.28!important}
+@media(max-width:480px){html body.mbr #fit .fhl:not(#z){display:none}}
+html body.mbr .fh-q .bar:not(#z):not(#z){background:rgba(255,255,255,.1)!important;height:8px}
+html body.mbr.light .w .fh-q .bar:not(#z):not(#z){background:rgba(0,0,0,.08)!important}
+html body.mbr #fit .fh-q .bar:not(#z):not(#z){background:rgba(255,255,255,.1)!important}
 </style></head><body><noscript><header><h1>Red Cross Gym, Surat: Official Website</h1></header><main><p>Red Cross Gym (Red Cross Gymnasium) is an affordable gym at 3rd Floor, Pramukh Chambers, Rander Rd, Tadwadi, Surat, Gujarat 395009, close to Rander and Adajan. Break, Heal, Grow, Repeat!</p><h2>What you get</h2><ul><li>Unisex and ladies-only batches</li><li>Personal training</li><li>Zumba, yoga, dance, group and floor workouts (ladies batch)</li><li>Membership plans from Rs. 1,499 a month, with regular offers and discounts</li><li>Digital member card, attendance tracking and invoices</li></ul><h2>Timings</h2><p>Monday to Saturday, 6:00 AM to 10:00 PM. Closed on Sundays.</p><h2>Contact the official gym</h2><p>Phone and WhatsApp: <a href="tel:+917016294385">7016294385</a>. Instagram: <a href="https://www.instagram.com/redcrossgymnasium">@redcrossgymnasium</a>. Facebook: <a href="https://www.facebook.com/RedCrossGym">Red Cross Gym</a>. Website: <a href="https://www.redcrossgyms.com/">www.redcrossgyms.com</a></p></main></noscript>
 <div id="app"></div>
 <script>
