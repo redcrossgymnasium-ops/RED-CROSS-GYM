@@ -767,7 +767,7 @@ function withLoad(t,fn){ldStart(t,200);return new Promise(res=>requestAnimationF
 const RETRY=/^(bkfile|bkput|list|photos|member|proofget|memdata|wtlist|attrange|crmlist|invmeta|set|crmput|proofput|allocid|paydue|weight|photodel|del|crmdel)$/,RIDS=/^(allocid|paydue)$/,nap=ms=>new Promise(r=>setTimeout(r,ms));
 const IDLE_MS=7*864e5,devId=()=>{let v=ls.g("rcg_dev");if(!v||v.length<12){v="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8);ls.s("rcg_dev",v)}return v};
 let LOGMSG="";
-let osec="";function authClear(){try{Object.keys(localStorage).filter(k=>/^rcg_wzd_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}osec="";["rcg_member","rcg_mbio","rcg_mcache","rcg_role","rcg_cred","rcg_view","rcg_loc","rcg_osec","rcg_dreq"].forEach(k=>ls.s(k,""));try{idbPut({crm:null,own:null})}catch(e){}crmOK=false;duty=null;INCC=null;clearInterval(_dtk);creds=null;role=null;mphone=null;mbio="";mmem=[];lastSig=""}
+let osec="";function authClear(){try{OHT=null;OHE=false;OHD=null;HP=null;OHL=0}catch(e){}try{Object.keys(localStorage).filter(k=>/^rcg_wzd_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}osec="";["rcg_member","rcg_mbio","rcg_mcache","rcg_role","rcg_cred","rcg_view","rcg_loc","rcg_osec","rcg_dreq"].forEach(k=>ls.s(k,""));try{idbPut({crm:null,own:null})}catch(e){}crmOK=false;duty=null;INCC=null;clearInterval(_dtk);creds=null;role=null;mphone=null;mbio="";mmem=[];lastSig=""}
 function forceLogout(msg){authClear();LOGMSG=msg||"";try{document.querySelectorAll(".modal,#crm").forEach(e=>e.remove())}catch(e){}render()}
 const touch=()=>{ls.s("rcg_act",String(Date.now()))};
 const post1=async(body,ms)=>{if(!body.user&&body.phone&&!body.dv)body={...body,dv:devId()};const a=body&&body.action,t=LDM[a];if(RIDS.test(a)&&!body.rid)body={...body,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,9)};
@@ -2662,11 +2662,11 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* ---------- Home tiles: numbers the admin picks, moves and saves (kept on the server for each admin login) ---------- */
 const OHT_DEF=["floor","all","Active","exptoday","Expiring soon","Expired","PT","due"];
-let OHT=null,OHE=false,OHD=null;
+let OHT=null,OHE=false,OHD=null,OHL=0;
 const ohK=n=>{n=Math.round(+n||0);const a=Math.abs(n),g=(n<0?"-":"")+"₹";return a>=1e7?g+(a/1e7).toFixed(a%1e7?1:0)+"Cr":a>=1e5?g+(a/1e5).toFixed(a%1e5?1:0)+"L":g+a.toLocaleString("en-IN")};
 function ohCat(){const S=C.sales||[],E=C.expenses||[],T=todayS(),mk=T.slice(0,7),ok=crmOK,am=x=>+x.amount||0,sum=(L,f)=>L.filter(f).reduce((a,x)=>a+am(x),0);
  let B=null;const bal=()=>B||(B=balCalc()),mon=f=>()=>ok?ohK(f()):"–",gm=()=>oGo("money"),gf=f=>()=>{flt=f;ls.s("rcg_flt",flt);lim=60;oGo("members")};
- const cs=n=>members.map(info).filter(x=>x.st[0]===n).length,mem=(f,l,fn,c)=>[f,{g:"Members",l,v:fn,c,go:gf(f)}];
+ let IN=null;const cs=n=>(IN||(IN=members.map(info))).filter(x=>x.st[0]===n).length,mem=(f,l,fn,c)=>[f,{g:"Members",l,v:fn,c,go:gf(f)}];
  return Object.fromEntries([
   mem("floor","On Floor",()=>members.filter(onFloor).length,"#2563eb"),
   mem("all","Members",()=>members.length,""),
@@ -2707,7 +2707,7 @@ function ohAdd(){const cat=ohCat(),groups={};Object.keys(cat).forEach(k=>{if(OHD
  const d=modal('<h2>➕ Add a tile</h2><p class="msg" style="margin:0 0 4px">Tap a tile to add it to your Home. You can move it after.</p><div style="max-height:56vh;overflow:auto">'+body+'</div><button type="button" class="g" id="oa-x" style="width:100%;margin-top:10px;min-height:46px">Done</button>');
  d.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{if(OHD.length>=24){toast("You can keep up to 24 tiles.");return}OHD.push(b.dataset.pk);b.remove();buzz(8);ohStats()});d.querySelector("#oa-x").onclick=()=>d.remove()}
 async function ohSave(){const same=JSON.stringify(OHD)===JSON.stringify(OHT_DEF);try{const r=await api(same?{action:"ohset",reset:1}:{action:"ohset",tiles:OHD});if(!r||r.error)throw 0;OHT=same?null:OHD.slice();try{ls.s("rcg_oht_"+((creds||{}).user||"").toLowerCase(),JSON.stringify(OHT))}catch(e){}OHE=false;OHD=null;ohStats();toast("Home tiles saved.")}catch(e){toast("Could not save. Check the internet, and make sure the newest backend version is published in Apps Script.")}}
-function ohLoadTiles(){const u="rcg_oht_"+((creds||{}).user||"").toLowerCase();if(OHT===null){try{const x=JSON.parse(ls.g(u)||"null");if(Array.isArray(x)&&x.length)OHT=x}catch(e){}}
+function ohLoadTiles(){if(Date.now()-OHL<60000)return;OHL=Date.now();const u="rcg_oht_"+((creds||{}).user||"").toLowerCase();if(OHT===null){try{const x=JSON.parse(ls.g(u)||"null");if(Array.isArray(x)&&x.length)OHT=x}catch(e){}}
  api({action:"ohget"}).then(r=>{if(!r||r.error||!r.ok)return;const t=Array.isArray(r.tiles)&&r.tiles.length?r.tiles:null;if(JSON.stringify(t)!==JSON.stringify(OHT)&&!OHE){OHT=t;try{ls.s(u,JSON.stringify(t))}catch(e){}ohStats()}}).catch(()=>{})}
 function ohStats(){const h=$("#ohs");if(!h||role!=="owner")return;ohCss();{const hb=$("#ohbal");if(hb&&!hb.firstChild)hb.innerHTML='<div class="oh-sk" style="margin:0 0 12px"><i style="height:78px"></i></div>'}const all=members.map(info),c=f=>all.filter(f).length;
 const Ld=(loading||!!dataBad)&&!members.length;h.innerHTML=dbBanner()+ohTilesHtml(Ld)+'<div class="ohq"><button type="button" data-q="s">🔎 Find</button><button type="button" data-q="a">➕ Add</button><button type="button" data-q="r">🔁 Renew</button><button type="button" data-q="x" class="x">🧾 Expense</button></div>';
@@ -2720,7 +2720,7 @@ function ohStaff(){const h=$("#ohst");if(!h||role!=="owner")return;ohCss();const
  const ids=Object.keys(r.duty).filter(id=>r.duty[id]);if(!ids.length){h.innerHTML="";return}
  const rows=ids.map(id=>{const d=r.duty[id],L=((r.log||{})[id]||{})[r.today]||[],f=L[0],l=L[L.length-1];
   const tm=f?h12(f.in)+" – "+(l&&l.out?h12(l.out)+(l.auto?"*":""):"…"):"";const lt=f&&f.late>15?'<span class="lt">'+f.late+" min late</span>":"",ad=L.some(x=>x.fix)?" 🛠":"";
-  let tx,btn="";if(d.closed)tx="Sunday off";else if(d.on){tx="On duty since "+h12((d.open||f||{}).in||"")}else if(l&&l.auto&&!d.on){tx='<b class="lt">Forgot to check out</b> · '+tm}else if(f&&l&&l.out&&d.canIn<0&&!d.next){tx="Done · "+tm}else if(d.canIn>=0){tx="Not in · shift "+h12(d.canInHm)+(d.lateMin>15?" · "+d.lateMin+" min late":"")}else if(d.next){tx="Next shift "+h12(d.next.in)}else tx=f?"Done · "+tm:"Done for today";
+  let tx,btn="";if(d.closed)tx="Sunday off";else if(d.on){tx="On duty since "+h12((d.open||f||{}).in||"")}else if(l&&l.auto&&!d.on){tx='Check-out closed by itself · '+tm}else if(f&&l&&l.out&&d.canIn<0&&!d.next){tx="Done · "+tm}else if(d.canIn>=0){tx="Not in · shift "+h12(d.canInHm)+(d.lateMin>15?" · "+d.lateMin+" min late":"")}else if(d.next){tx="Next shift "+h12(d.next.in)}else tx=f?"Done · "+tm:"Done for today";
   if(!d.closed)btn=d.on?`<button type="button" class="out" data-ck="out|${esc(id)}">Check out</button>`:(d.canIn>=0||d.next)?`<button type="button" class="in" data-ck="in|${esc(id)}">Check in</button>`:"";
   return`<div class="oh-sr"><div class="oh-sm"><b>${d.on?"🟢":d.closed?"😴":d.canIn>=0&&d.lateMin>15?"🔴":"⚪"} ${esc(id)}</b><span>${tx}${ad}</span>${lt}</div><div class="oh-sb">${btn}<button type="button" class="fx" data-fx="${esc(id)}" aria-label="Correct ${esc(id)} attendance">✏️ Fix</button></div></div>`}).join("");
  h.innerHTML=`<div class="box oh-sec oh-st"><div class="oh-h">👷 Staff attendance<span>today</span></div>${rows}<div class="oh-stf"><button type="button" data-lg="1">🕒 Full attendance log</button></div></div>`;
