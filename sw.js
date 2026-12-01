@@ -1,5 +1,5 @@
 // Red Cross Gym service worker. The app page loads the newest copy (waits up to 1.5 seconds), then falls back to the saved copy, so updates show up straight away and a slow connection never leaves a blank screen.
-const V = "rcg-v5";
+const V = "rcg-v6";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const keep = (r, res) => { if (res && res.status === 200 && res.type !== "opaque") { const c = res.clone(); caches.open(V).then(ch => ch.put(r, c)).catch(() => {}); } return res; };
