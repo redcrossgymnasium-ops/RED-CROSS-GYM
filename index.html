@@ -359,6 +359,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border
  button:hover{filter:none}
  .stat:hover,.osc:hover{transform:none;box-shadow:var(--sh)}
  #nvb button:hover{background:transparent}#nvb button.hm:hover{background:var(--red)}
+body #nvb{left:0!important;right:0;bottom:0!important;transform:none!important;width:100%;height:calc(54px + env(safe-area-inset-bottom,0px));padding:0 0 env(safe-area-inset-bottom,0px);border-radius:0;justify-content:center;align-items:center;gap:10px;background:#14171c;box-shadow:0 -2px 10px rgba(0,0,0,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+body #nvb button{padding:8px 20px!important;min-width:56px}
+body.portal{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+body.portal #crm,body.portal #fit{bottom:calc(54px + env(safe-area-inset-bottom,0px))!important}
+body.portal #toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
 /* mouse / trackpad: pointer cursor, hover feedback, tidy scrollbars */
 @media(hover:hover) and (pointer:fine){
@@ -3455,7 +3460,11 @@ async function minBlock(pn,type,price,dc){if(!(+dc>0))return"";const ck=pn+"|"+(
  if(!q||q.error||q.ok!==1)return"The minimum price check could not run, so this discount is not allowed yet. Please try again. If it keeps happening, tell the admin.";if(!q.below){window.__mbk=ck;return""}
  return role==="owner"&&+q.min>0?"Discount is too high. The lowest allowed price for this plan is "+inr(q.min)+".":"This discount is not allowed for this package."}
 async function cputs(col,items,extra){items.forEach(it=>it.id=it.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6));const r=await capi({action:"crmput",col,items,...(extra||{})});if(r.error){if(r.error==="belowmin")throw new Error(role==="owner"?"This is below the minimum sale price.":"This discount is not allowed for this package.");if(r.error==="minhigh")throw new Error("The minimum price cannot be higher than the package price.");if(r.error==="ovbad")throw new Error("Wrong safety password.");if(r.error==="bad")throw new Error(col==="sales"?"Some amounts in this invoice look wrong. Please check and try again.":"The amount or date looks wrong. Please check and try again.");if(r.error==="noproof")throw new Error("The UPI payment screenshot is missing. Please attach it and try again.");throw new Error("Save failed")}INCC=null;const ids=new Set(items.map(x=>x.id));C[col]=C[col].filter(x=>!ids.has(x.id)).concat(items)}
-async function rm(col,id){if(!await delGate("Enter the safety password to delete this entry."))return;if(!confirm("Delete this entry?"))return;const old=(C[col]||[]).find(x=>x.id===id);deadAdd("c"+col+":",[id]);C[col]=C[col].filter(x=>x.id!==id);crmView();toast("Deleting…");try{const r=await capi({action:"crmdel",col,id});if(r.error)throw 0;toast("Deleted")}catch(e){deadDel("c"+col+":",[id]);if(old)C[col].push(old);crmView();alert("Could not delete. The entry is back.")}}
+async function rm(col,id){const old=(C[col]||[]).find(x=>x.id===id),nm0=old&&(old.name||old.customer||old.item||old.cat||old.note),lbl=nm0?" ("+String(nm0).slice(0,40)+")":"";let pw=null;
+ if(role==="owner"){pw=await ovAsk("Delete this entry"+lbl+"? Enter the safety password to confirm.");if(!pw)return}else if(!confirm("Delete this entry?"))return;
+ deadAdd("c"+col+":",[id]);C[col]=C[col].filter(x=>x.id!==id);if(col==="leads"&&window._LDC)window._LDC=window._LDC.filter(x=>x.id!==id);crmView();try{leadCount()}catch(e){}toast("Deleting…");
+ const back=m=>{deadDel("c"+col+":",[id]);if(old){C[col].push(old);if(col==="leads"&&window._LDC)window._LDC.push(old)}crmView();try{leadCount()}catch(e){}m&&alert(m)};
+ try{if(pw)OVP={p:pw,t:Date.now(),once:1};const r=await capi({action:"crmdel",col,id});if(r&&r.error){back(r.error==="ovbad"?"Wrong safety password. The entry is back.":r.error==="ovlocked"?"Too many wrong tries. Please wait 15 minutes. The entry is back.":"Could not delete. The entry is back.");return}toast("Deleted")}catch(e){back("Could not delete. The entry is back.")}}
 const MODEMAP=m=>/cash/i.test(m||"")?"Cash":/card/i.test(m||"")?"Card":"UPI";
 const saleFromMember=m=>{const p=pd(m.billDate)||pd(m.start);if(!p||!(+m.paid>0))return null;const bill=String(m.bill||""),tot=+m.total||((+m.paid||0)+(+m.due||0)),ref="b"+m.id+"-"+bill;
  return{id:ref,ref,date:iso(p),customer:m.name,phone:m.phone||"",memberId:m.id,bio:m.bio,item:m.plan||"Membership",type:/personal training/i.test(m.plan||"")?"PT":"Membership",amount:+m.paid,discount:+m.disc||0,due:+m.due||0,reg:+m.reg||0,price:(m.price!==undefined&&m.price!=="")?+m.price:tot+(+m.disc||0)-(+m.reg||0),total:tot,mode:m.pay?m.mode:MODEMAP(m.mode),pay:m.pay,txn:m.txn,bill,inv:bill?"RCG-"+pad4(bill):"",start:m.start,end:m.end,rtype:m.renewed?"Renewal":"Enrollment"}};
