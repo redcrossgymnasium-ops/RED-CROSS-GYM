@@ -4426,12 +4426,12 @@ function navBtn(){const e=$("#nvb");if(!e)return;const on=!!(role||mphone);e.sty
 function navDepth(c){return(role==="owner"&&c.o?1:0)+(c.c?1:0)}
 function navSync(){if(NV.busy)return;const c=navCur();if(!c.r){NV.k="";NV.i=0;NV.max=0;return navBtn()}const k=JSON.stringify(c);if(k===NV.k)return navBtn();let p=null;try{p=NV.k?JSON.parse(NV.k):null}catch(e){}
  const d=navDepth(c);
- if(!p||p.r!==c.r){const lv=[];if(role==="owner"&&c.o)lv.push({...c,c:""});if(c.c)lv.push(c);try{history.replaceState({...c,o:"",c:"",i:0},"");lv.forEach((x,j)=>history.pushState({...x,i:j+1},""))}catch(e){}NV.i=lv.length;NV.max=lv.length}
+ if(!p||p.r!==c.r){const lv=[];if(role==="owner"&&c.o)lv.push({...c,c:""});if(c.c)lv.push(c);try{history.replaceState({...c,o:"",c:"",i:0,S:1},"");history.pushState({...c,o:"",c:"",i:0},"");lv.forEach((x,j)=>history.pushState({...x,i:j+1},""))}catch(e){}NV.i=lv.length;NV.max=lv.length}
  else if(d>NV.i){const lv=[];if(role==="owner"&&c.o)lv.push({...c,c:""});if(c.c)lv.push(c);try{lv.slice(NV.i).forEach((x,j)=>history.pushState({...x,i:NV.i+j+1},""))}catch(e){}NV.i=d;NV.max=d}
  else if(d===NV.i){try{history.replaceState({...c,i:d},"")}catch(e){}}
  else{const n=NV.i-d;NV.i=d;if(n>0){NV.skip=1;try{history.go(-n)}catch(e){NV.skip=0}}}
  NV.k=k;navBtn()}
-addEventListener("popstate",e=>{if(NV.skip){NV.skip=0;return}if(WZG&&document.querySelector(".wz,.gr-wiz,#grpw,.modal[data-dirty]")){try{history.pushState({...navCur(),i:NV.i,g:1},"");WZG++}catch(x){}toast("Your entries are kept. Use Close or ✕ to leave this form.");return}const ms=document.querySelectorAll(".modal");if(ms.length||$("#fit")){ms.forEach(x=>{if(x.id!=="pwm")x.remove()});if(!ms.length)fitClose();NV.skip=1;history.go(1);return}const s=e.state;if(!s||!s.r||s.r!==(role||(mphone?"m":"")))return;NV.busy=1;NV.i=s.i||0;
+addEventListener("popstate",e=>{if(NV.skip){NV.skip=0;if(role&&history.state&&history.state.S){try{history.pushState({...navCur(),i:0},"")}catch(x){}}return}if(WZG&&document.querySelector(".wz,.gr-wiz,#grpw,.modal[data-dirty]")){try{history.pushState({...navCur(),i:NV.i,g:1},"");WZG++}catch(x){}toast("Your entries are kept. Use Close or ✕ to leave this form.");return}const ms=document.querySelectorAll(".modal");if(ms.length||$("#fit")){ms.forEach(x=>{if(x.id!=="pwm")x.remove()});if(!ms.length)fitClose();NV.skip=1;history.go(1);return}const s=e.state;if(!s||!s.r||s.r!==(role||(mphone?"m":"")))return;if(s.S){toast("Press back again to exit");clearTimeout(NV.sx);NV.sx=setTimeout(()=>{if(history.state&&history.state.S){try{history.pushState({...navCur(),i:0},"")}catch(x){}}},2500)}NV.busy=1;NV.i=s.i||0;
  if(role){if(role==="owner"){osec=s.o||"";ls.s("rcg_osec",osec)}flt=s.f||flt;if(s.c){ctab=s.c;if($("#crm"))crmView();else{render();openCrm()}}else{const c=$("#crm");if(c)c.remove()}}
  render();NV.k=JSON.stringify(navCur());setTimeout(()=>{NV.busy=0;navBtn()},350)});
 let WZG=0,WZSEEN=0;
