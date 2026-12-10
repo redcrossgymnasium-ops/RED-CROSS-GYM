@@ -2937,7 +2937,7 @@ function finData(day){const S=C.sales||[],E=C.expenses||[],MV=C.moves||[],ym=day
  const PD=finPrevWork(day),sY=sum(S.filter(x=>x.date===PD),av),pm=new Date(+ym.slice(0,4),+ym.slice(5,7)-2,1),dim=new Date(pm.getFullYear(),pm.getMonth()+1,0).getDate(),LD=pm.getFullYear()+"-"+String(pm.getMonth()+1).padStart(2,"0")+"-"+String(Math.min(+day.slice(8,10),dim)).padStart(2,"0"),sL=sum(S.filter(x=>x.date===LD),av);
  const pc=(a,b)=>b>0?Math.round((a-b)/b*100):null;
  const modeOf=x=>{if(x.pay&&typeof x.pay==="object"){const p=[];if(+x.pay.upi>0)p.push("UPI");if(+x.pay.card>0)p.push("Card");if(+x.pay.cash>0)p.push("Cash");if(p.length)return p.join("+")}return MODEMAP(x.mode)};
- const bills=sd.map(x=>({inv:x.inv||(x.bill?"RC-"+String(x.bill).padStart(4,"0"):""),who:x.customer||"",item:(x.item||(x.type==="PT"?"Personal training":"Membership"))+(x.type!=="PT"&&x.rtype==="Renewal"?" - renewal":"")+(x.bd?" - back-dated":""),mode:modeOf(x),disc:+x.discount||0,pend:pnd(x),amt:av(x)}));
+ const bills=sd.map(x=>({inv:x.inv||(x.bill?"RC-"+String(x.bill).padStart(4,"0"):""),who:x.customer||"",ph:(String(x.phone||"").replace(/\D/g,"").slice(-10)).replace(/^(\d{5})(\d{5})$/,"$1 $2"),item:(x.item||(x.type==="PT"?"Personal training":"Membership"))+(x.type!=="PT"&&x.rtype==="Renewal"?" - renewal":"")+(x.bd?" - back-dated":""),mode:modeOf(x),disc:+x.discount||0,pend:pnd(x),amt:av(x)}));
  const by={};sd.forEach(x=>{const k=String(x.by||"Desk").toUpperCase();const o=by[k]=by[k]||{n:0,a:0};o.n++;o.a+=av(x)});const sellers=Object.keys(by).map(k=>({k,n:by[k].n,a:R2(by[k].a)})).sort((a,b)=>b.a-a.a);
  const exps=ed.map(x=>({cat:x.category||"Other",note:x.note||"",mode:Object.keys(splitMode(x)).map(k=>k==="Other"?"Cash":k).join("+"),amt:av(x)})).sort((a,b)=>b.amt-a.amt);
  const rc=(()=>{try{return rcvOn(day)}catch(e){return{older:0}}})(),mem=sd.filter(x=>x.type!=="PT"),bal=day>=BAL_FROM?(()=>{try{return balCalc(day)}catch(e){return null}})():null,moved=R2(MV.filter(m=>m.date===day&&m.t==="c2b").reduce((a,m)=>a+(+m.amount||0),0)),dueMem=new Set(S.filter(x=>pnd(x)>0).map(x=>x.memberId||x.customer)).size;
@@ -2971,10 +2971,10 @@ function finDraw(J,F0){const d=new J({unit:"mm",format:"a4",orientation:"portrai
   if(foot){lnc(x,y,x+w,y,DK,.4);foot.forEach((c,i)=>{const cw=cols[i]*k;F("bold",7.2);C0(c.c||DK);if(c.t)T(c.t,al[i]==="r"?cx[i]+cw-1.2:al[i]==="c"?cx[i]+cw/2:cx[i]+1.2,y+3.4,{align:al[i]==="r"?"right":al[i]==="c"?"center":"left"})});y+=4.6}};
  const cap=(L,n,mk)=>{if(L.length<=n)return{rows:L.map(mk),more:0,mv:0};const keep=L.slice().sort((a,b)=>(b.amt||b.a||0)-(a.amt||a.a||0)).slice(0,n-1);const ks=new Set(keep);const rest=L.filter(x=>!ks.has(x));return{rows:L.filter(x=>ks.has(x)).map(mk),more:rest.length,mv:rest.reduce((a,x)=>a+(x.amt||x.a||0),0)}};
  sec("Today's bills","amount billed today");
- const bc=cap(F0.bills,16,b=>[{t:b.inv},{t:b.who},{t:b.item},{t:b.mode},{t:b.disc?rs(b.disc):"-",c:b.disc?RR:GR},{t:b.pend?rs(b.pend):"-",c:b.pend?RR:GR},{t:rs(b.amt),c:G,b:1}]);
- if(bc.more)bc.rows.push([{t:"+"+bc.more+" more bills ("+rs(bc.mv)+"), see the app",c:RR,b:1,span:1},{t:""},{t:""},{t:""},{t:""},{t:""},{t:""}]);
- if(!F0.bills.length)bc.rows=[[{t:"No bills today",c:GR},{t:""},{t:""},{t:""},{t:""},{t:""},{t:""}]];
- tbl(MX,W,[17,34,42,19,17,19,20],["Bill","Member","Plan","Mode","Disc.","Pending","Amount"],bc.rows,[{t:""},{t:F0.nb+(F0.nb===1?" bill":" bills")},{t:""},{t:""},{t:F0.disc?rs(F0.disc):"-",c:F0.disc?RR:DK},{t:F0.pend?rs(F0.pend):"-",c:F0.pend?RR:DK},{t:rs(F0.sT),c:G}],["l","l","l","c","r","r","r"]);
+ const bc=cap(F0.bills,16,b=>[{t:b.inv},{t:b.who},{t:b.ph||"-",c:b.ph?DK:GR},{t:b.item},{t:b.mode},{t:b.disc?rs(b.disc):"-",c:b.disc?RR:GR},{t:b.pend?rs(b.pend):"-",c:b.pend?RR:GR},{t:rs(b.amt),c:G,b:1}]);
+ if(bc.more)bc.rows.push([{t:"+"+bc.more+" more bills ("+rs(bc.mv)+"), see the app",c:RR,b:1,span:1},{t:""},{t:""},{t:""},{t:""},{t:""},{t:""},{t:""}]);
+ if(!F0.bills.length)bc.rows=[[{t:"No bills today",c:GR},{t:""},{t:""},{t:""},{t:""},{t:""},{t:""},{t:""}]];
+ tbl(MX,W,[19,28,22,31,15,16,18,19],["Bill","Member","Phone","Plan","Mode","Disc.","Pending","Amount"],bc.rows,[{t:""},{t:F0.nb+(F0.nb===1?" bill":" bills")},{t:""},{t:""},{t:""},{t:F0.disc?rs(F0.disc):"-",c:F0.disc?RR:DK},{t:F0.pend?rs(F0.pend):"-",c:F0.pend?RR:DK},{t:rs(F0.sT),c:G}],["l","l","l","l","c","r","r","r"]);
  y+=2.6;const y0=y,hw2=(W-5)/2;
  sec("Sales by staff");const sc=cap(F0.sellers,6,s=>[{t:s.k},{t:String(s.n),c:DK},{t:rs(s.a),c:G,b:1}]);if(sc.more)sc.rows.push([{t:"+"+sc.more+" more sellers ("+rs(sc.mv)+")",c:RR,b:1,span:1},{t:""},{t:""}]);if(!F0.sellers.length)sc.rows=[[{t:"No sales today",c:GR},{t:""},{t:""}]];
  tbl(MX,hw2,[44,16,32],["Sold by","Bills","Sales"],sc.rows,null,["l","c","r"]);const yL=y;
